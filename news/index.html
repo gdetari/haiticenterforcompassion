@@ -280,7 +280,7 @@ to{border-radius:42% 58% 45% 55%/48% 52% 48% 52%;transform:rotate(6deg) scale(1.
 .ftin{grid-template-columns:1fr}
 .ftlogo{margin:0 auto;order:-1}
 .ftcols>div{padding:4px 18px}}
-.lotus .d2{transform-box:fill-box;transform-origin:50% 100%;animation:dropsoil 3.2s cubic-bezier(.55,0,1,.6) 1s infinite both!important}
+
 @keyframes dropsoil{
 0%{opacity:0;transform:translateY(-30px) scale(1)}
 10%{opacity:.95}
@@ -548,25 +548,37 @@ to{opacity:0;transform:scale(1)}}
 96%,to{opacity:0}}
 .lotus .d{fill:#9fd3ff;stroke:none;opacity:0;animation:drop var(--T) ease-in infinite}
 @keyframes drop{
-0%,11%{opacity:0;transform:translateY(-30px)}
-12%{opacity:.9}
-16%{opacity:.9;transform:translateY(70px)}
-17%,27%{opacity:0;transform:translateY(-30px)}
-28%{opacity:.9}
-32%{opacity:.9;transform:translateY(70px)}
-33%,45%{opacity:0;transform:translateY(-30px)}
-46%{opacity:.9}
-50%{opacity:.9;transform:translateY(70px)}
-51%,to{opacity:0;transform:translateY(80px)}}
-.lotus .seed{fill:var(--gold2);transform-box:fill-box;transform-origin:center;animation:seedc var(--T) ease-in-out infinite}
+0%,9.9%{opacity:0;transform:translateY(-40px) scale(1)}
+10%{opacity:.95;transform:translateY(-40px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+15%{opacity:.95;transform:translateY(81px) scale(1);animation-timing-function:ease-out}
+15.8%{opacity:.75;transform:translateY(83px) scale(1.6,.3)}
+16.6%,25.9%{opacity:0;transform:translateY(83px) scale(.2,.1)}
+26%{opacity:.95;transform:translateY(-40px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+31%{opacity:.95;transform:translateY(81px) scale(1);animation-timing-function:ease-out}
+31.8%{opacity:.75;transform:translateY(83px) scale(1.6,.3)}
+32.6%,43.9%{opacity:0;transform:translateY(83px) scale(.2,.1)}
+44%{opacity:.95;transform:translateY(-40px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+49%{opacity:.95;transform:translateY(81px) scale(1);animation-timing-function:ease-out}
+49.8%{opacity:.75;transform:translateY(83px) scale(1.6,.3)}
+50.6%,to{opacity:0;transform:translateY(83px) scale(.2,.1)}}
+.lotus .d{transform-box:fill-box;transform-origin:50% 100%}
+.lotus .rip{fill:none;stroke:#9fd3ff;stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center;animation:rip var(--T) ease-out infinite}
+@keyframes rip{
+0%,15.4%{opacity:0;transform:scale(.2)}
+15.8%{opacity:.8;transform:scale(.3)}
+21%,31.4%{opacity:0;transform:scale(1.7)}
+31.5%{opacity:0;transform:scale(.2)}
+31.8%{opacity:.8;transform:scale(.3)}
+37%,49.4%{opacity:0;transform:scale(1.7)}
+49.5%{opacity:0;transform:scale(.2)}
+49.8%{opacity:.8;transform:scale(.3)}
+55%,to{opacity:0;transform:scale(1.7)}}
+.lotus .seed{fill:var(--gold2);transform-box:fill-box;transform-origin:center;animation:seedc 1.3s .2s both}
 @keyframes seedc{
-0%,4%{opacity:0;transform:translateY(-120px)}
-6%{opacity:1}
-10%{transform:translateY(0)}
-11%{transform:translateY(-5px)}
-12%{transform:translateY(0)}
-86%{opacity:1}
-96%,to{opacity:0}}
+0%{opacity:0;transform:translateY(-120px);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+70%{opacity:1;transform:translateY(0);animation-timing-function:ease-out}
+80%{transform:translateY(-5px);animation-timing-function:ease-in}
+90%,to{opacity:1;transform:translateY(0)}}
 .lotus .pt{transform-box:view-box;transform-origin:200px 242px;animation:grow var(--T) cubic-bezier(.3,.7,.3,1) infinite}
 @keyframes grow{
 0%,17%{transform:scale(.25)}
@@ -600,8 +612,8 @@ to{transform:scale(1)}}
 66%{fill:rgba(246,199,102,.12)}
 86%{opacity:1;stroke-dashoffset:0;fill:rgba(246,199,102,.07)}
 96%,to{opacity:0;stroke-dashoffset:0}}
-.spark{position:absolute;width:var(--s);height:var(--s);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffe6a6 0,rgba(246,199,102,.7) 40%,transparent 70%);animation:spark var(--d) cubic-bezier(.25,.6,.4,1) forwards}
-.motes i.spark{animation:spark var(--d) ease-in-out forwards;left:auto;top:auto}
+.spark{position:absolute;width:var(--s);height:var(--s);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffe6a6 0,rgba(246,199,102,.7) 40%,transparent 70%);animation:spark var(--d) cubic-bezier(.25,.6,.4,1) both}
+.motes i.spark{animation:spark var(--d) ease-in-out both;left:auto;top:auto}
 @keyframes spark{
 0%{opacity:0;transform:translate(0,0) scale(.5)}
 30%{opacity:.65}
@@ -612,7 +624,7 @@ to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 .lotus .pt{transform:none}
 .lotus .pt path{stroke-dashoffset:0;opacity:1!important;fill:rgba(246,199,102,.08)}
 .lotus .seed{opacity:1!important}
-.lotus .d,.lotus .light,.spark{display:none}}
+.lotus .d,.lotus .rip,.lotus .light,.spark{display:none}}
 #hmap .lt{transform-box:fill-box;transform-origin:center;animation:breathe 5.5s ease-in-out infinite}
 @keyframes breathe{
 0%,to{opacity:.55;transform:scale(.85)}
