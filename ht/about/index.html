@@ -221,7 +221,7 @@ main[data-view=who] .phead .two{grid-template-columns:minmax(0,.8fr) minmax(0,1.
 .tm figcaption{margin-top:14px}
 .tm b{display:block;font:400 22px/1.2 var(--serif);color:var(--head)}
 .tm figcaption span{font-size:14px;color:var(--muted)}
-body:has(main[data-view=who]:not([hidden])) nav{background:rgba(13,18,38,.94);backdrop-filter:blur(10px)}
+body:has(main:is([data-view=who],[data-view=approach]):not([hidden])) nav{background:rgba(13,18,38,.94);backdrop-filter:blur(10px)}
 .phead.wlight{background:linear-gradient(180deg,#f5efe4,#ece3d3)}
 .phead.wlight h1{color:var(--head)}
 .phead.wlight .lead{color:var(--ink,#3a3a4a)}
@@ -756,22 +756,30 @@ main[data-view=who] .phead .two,.wpv{grid-template-columns:1fr!important}
 .hvis{margin-top:clamp(22px,2.4vw,32px);padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(138,90,10,.3)}
 .hvis p{margin:0;font:400 clamp(21px,1.9vw,26px)/1.3 var(--serif);color:var(--head)}
 .hvis p{text-wrap:balance}
-main[data-view=who] .band.wphoto{padding-inline:max(5vw,16px)}
-main[data-view=who] .wphoto .in,main[data-view=who] .wphoto .wpv{margin-inline:auto}
-@media(min-width:801px){main[data-view=who] .pbhead .rill{order:0}}
+main:is([data-view=who],[data-view=approach]) .band.wphoto{padding-inline:max(5vw,16px)}
+main:is([data-view=who],[data-view=approach]) .wphoto .in,main:is([data-view=who],[data-view=approach]) .wphoto .wpv{margin-inline:auto}
+@media(min-width:801px){main:is([data-view=who],[data-view=approach]) .pbhead .rill{order:0}}
 .hvis p em{color:var(--goldink)}
-main[data-view=who] .band{padding-block:clamp(44px,5vw,72px)}
+main:is([data-view=who],[data-view=approach]) .band{padding-block:clamp(44px,5vw,72px)}
 main[data-view=who] .phead{padding-top:clamp(108px,10vw,132px)}
-main[data-view=who] .band.wbel{padding-block:clamp(32px,3.5vw,48px) 0}
-main[data-view=who] .pbr{padding:clamp(18px,1.9vw,24px) 0}
-main[data-view=who] .hwcta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-main[data-view=who] .hwcta .cohn{flex-basis:100%;text-align:center;margin:4px 0 0}
-main[data-view=who] .gbtn.hwo{background:none;border:1.5px solid rgba(246,199,102,.6);color:#fbf6ec;box-shadow:none}
+main:is([data-view=who],[data-view=approach]) .band.wbel{padding-block:clamp(32px,3.5vw,48px) 0}
+main:is([data-view=who],[data-view=approach]) .pbr{padding:clamp(18px,1.9vw,24px) 0}
+main:is([data-view=who],[data-view=approach]) .hwcta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+main:is([data-view=who],[data-view=approach]) .hwcta .cohn{flex-basis:100%;text-align:center;margin:4px 0 0}
+main:is([data-view=who],[data-view=approach]) .gbtn.hwo{background:none;border:1.5px solid rgba(246,199,102,.6);color:#fbf6ec;box-shadow:none}
 .sohd{text-align:center;margin-top:64px}
 .sohd h2{margin:6px 0 0;color:#fbf6ec;text-wrap:balance}
 .sohd h2 em{color:var(--gold2)}
 .nums.mnums{margin-top:clamp(28px,3vw,40px)}
-main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
+main:is([data-view=who],[data-view=approach]) .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
+main[data-view=approach] .aphd{padding-top:clamp(116px,10vw,148px)}
+.aphd h1{margin:0 0 18px;font:300 clamp(38px,4.6vw,62px)/1.08 var(--serif);color:var(--head);text-wrap:balance}
+.aphd h1 em{font-style:italic;color:#8a5a0a}
+.brdg{text-align:center}
+.brdg .pbq{margin:0 auto}
+.brcta{margin-top:clamp(22px,2.4vw,32px)}
+.hvcta{text-align:center;margin-top:clamp(24px,3vw,38px)}
+@media(min-width:601px) and (max-width:660px){nav .in{gap:5px;padding-inline:12px}.links a{padding:10px 4px;font-size:13px}nav .gbtn{padding:8px 11px;font-size:13.5px}}
 </style>
 </head>
 <body data-l="ht">
@@ -781,6 +789,7 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   <div class="links">
     <a href="/ht/" data-v="home"><span lang="ht">Akèy</span></a>
     <a href="/ht/about/" data-v="who" class="cur" aria-current="page"><span lang="ht">Kiyès nou ye</span></a>
+    <a href="/ht/approach/" data-v="approach"><span lang="ht">Apwòch nou</span></a>
     <a href="/ht/stories/" data-v="stories"><span lang="ht">Istwa</span></a>
     <a href="/ht/news/" data-v="news"><span lang="ht">Nouvèl</span></a>
     
@@ -806,65 +815,9 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   </div>
 </header>
 
-<section class="band dark wim who-real2 pbs"><div class="in">
-  <div class="pbhead"><div class="lines lines2">
-    <p class="io lbig"><span lang="ht">Pou anpil timoun ann Ayiti, senpleman rive lekòl se <em>yon zak kouraj</em>.</span></p>
-    <p class="io lpara"><span lang="ht">Edikatè yo ap viv menm kriz la, men chak maten yo toujou louvri pòt salklas la. Men sa y ap fè fas, ak kijan nou reponn ansanm.</span></p>
-  </div><div class="rill" aria-hidden="true"><img src="/path.svg" alt=""></div></div>
-  <ol class="pbl">
-    <li class="pbr io"><span class="pbn" aria-hidden="true">1</span>
-      <div class="pbp"><small><span lang="ht">Pwoblèm nan</span></small><h3 lang="ht">Ensekirite</h3><p lang="ht">Lè lakay ak lekòl pa an sekirite, gen timoun ki chèche sekirite ak yon kote pou yo fè pati nan gwoup ame yo. Yo estime prensipal alyans gang ann Ayiti a gen <b>12 000 a 20 000 manm</b>, epi dapre estimasyon UNICEF, <b>mwatye tout manm gwoup ame yo se timoun</b>.</p></div>
-      <div class="pba"><small><span lang="ht">Sa nou fè</span></small><h3 lang="ht">Refij</h3><p lang="ht">Nou ede edikatè yo kreye salklas kote chak timoun santi l an sekirite, yo wè l, e li santi l lakay li, pou timoun yo jwenn plas yo nan lekòl la, kote yo pase pi fò nan jounen an.</p></div></li>
-    <li class="pbr io"><span class="pbn" aria-hidden="true">2</span>
-      <div class="pbp"><small><span lang="ht">Pwoblèm nan</span></small><h3 lang="ht">Detrès</h3><p lang="ht">Anpil te oblije kouri kite lakay yo, yo pèdi kay yo ak mwayen yo. Nan yon etid 2026, <b>62% granmoun deplase yo te sonde</b> te nan gwo detrès sikolojik.</p></div>
-      <div class="pba"><small><span lang="ht">Sa nou fè</span></small><h3 lang="ht">Byennèt</h3><p lang="ht">Pandan 11 semèn, edikatè yo aprann zouti ki baze sou syans pou yo pran swen tèt yo epi devlope rezilyans, epi yo bati yon pratik konpasyon chak jou nan kominote a.</p></div></li>
-    <li class="pbr io"><span class="pbn" aria-hidden="true">3</span>
-      <div class="pbp"><small><span lang="ht">Pwoblèm nan</span></small><h3 lang="ht">Entèripsyon</h3><p lang="ht">Gwoup ame yo bloke wout yo, sa ki fè deplasman difisil ak danjere. Nan kòmansman 2026, <b>1 606 lekòl te fèmen</b>, sa ki afekte plis pase 243 000 elèv ak 7 500 anseyan.</p></div>
-      <div class="pba"><small><span lang="ht">Sa nou fè</span></small><h3 lang="ht">Koneksyon</h3><p lang="ht">Nou anseye an dirèk sou entènèt, pou edikatè yo ka patisipe kote yo ye a. Yo rete konekte nan yon sèk chak mwa, epi nou òganize rankont kominotè an pèsòn nan espas ki an sekirite.</p></div></li>
-    <li class="pbr io"><span class="pbn" aria-hidden="true">4</span>
-      <div class="pbp"><small><span lang="ht">Pwoblèm nan</span></small><h3 lang="ht">Laperèz</h3><p lang="ht">Timoun yo vini lekòl ak laperèz, lapenn ak kòlè. Ayiti entèdi pinisyon kòporèl an 2001, men <b>anpil timoun toujou ap sibi l</b>. Edikatè yo di nou yo te manke zouti pou yo reponn ak kalm.</p></div>
-      <div class="pba"><small><span lang="ht">Sa nou fè</span></small><h3 lang="ht">Rezilyans</h3><p lang="ht">Tout emosyon nòmal. Nou bay edikatè yo leson ki ede elèv yo, depi preskolè rive nan segondè, konprann sa yo santi epi jere l yon fason ki sen.</p></div></li>
-    <li class="pbr io"><span class="pbn" aria-hidden="true">5</span>
-      <div class="pbp"><small><span lang="ht">Pwoblèm nan</span></small><h3 lang="ht">Inegalite</h3><p lang="ht">Souvan, atelye pou edikatè yo fèt an franse, men <b>kreyòl se lang yo pi byen konprann</b>. Epi fòmasyon bon kalite koute plis pase sa anpil edikatè ka peye.</p></div>
-      <div class="pba"><small><span lang="ht">Sa nou fè</span></small><h3 lang="ht">Aksè</h3><p lang="ht">Edikatè yo pa peye anyen. Chak sesyon fèt an dirèk an kreyòl, ak anrejistreman gide an kreyòl pou yo pratike chak jou lakay yo.</p></div></li>
-  </ol>
+<section class="band dark brdg"><div class="in">
   <p class="io pbq"><span lang="ht">Kiyès k ap pran swen moun ki pran swen timoun nou yo? <em>Nou menm, ansanm.</em></span></p>
-</div></section>
-
-<section class="band apb"><div class="in">
-  <div class="aph"><div>
-    <span class="eyebrow" lang="ht">Apwòch nou</span>
-    <h2 lang="ht">Nou kòmanse ak fòs moun yo, <em>pa ak sa ki manke yo.</em></h2>
-    <p lang="ht">Nou bay edikatè yo zouti pou yo fè fas ak soufrans avèk konpasyon.</p>
-    </div><figure class="apf io"><img src="/students.webp" alt="Two students drawing side by side at their school desk in Haiti" loading="lazy" width="1400" height="1167"></figure>
-  </div>
-  <div class="apg">
-    <div class="apc io"><b class="apl"><span lang="ht">Apwòch ki baze sou rezilyans</span></b><p class="apo"><span lang="ht">Olye nou di </span><span lang="ht">“Ki pwoblèm timoun sa a genyen?”</span></p><h3><small><span lang="ht">Nou mande</span></small><span lang="ht">“Ki fòs timoun sa a genyen deja?”</span></h3><p lang="ht">Rezilyans se kapasite pou fè fas ak difikilte epi jwenn ekilib ankò. Timoun yo deja gen kouraj, bon kè ak sajès, epi nou ede fòs sa yo grandi.</p></div>
-    <div class="apc io"><b class="apl"><span lang="ht">Apwòch ki konprann twomatis</span></b><p class="apo"><span lang="ht">Olye nou di </span><span lang="ht">“Poukisa timoun sa a move konsa?”</span></p><h3><small><span lang="ht">Nou mande</span></small><span lang="ht">“Kisa timoun sa a viv?”</span></h3><p lang="ht">Yon timoun ki pa santi l an sekirite ka rele, goumen oswa fèmen bouch li. Edikatè yo bati woutin ki estab, yon klas kote yo pratike ansanm, ak metòd ki baze sou syans pou kalme sistèm nève a.</p></div>
-  </div>
-</div></section>
-
-<section class="band wphoto"><div class="in"><div class="wpv">
-  <figure class="wph io"><img src="/workshop.webp" alt="Haitian educators learning together in a colorful classroom" loading="lazy" width="1600" height="1200"></figure>
-  <figure class="fcqt io"><blockquote>“I realize I don’t have to rely on anger to earn the children’s respect. I can use love, patience, respect, and effective strategies to help them learn.”</blockquote><figcaption><b>Alcimus Erichelle</b><span lang="ht">Edikatè, premye fòmasyon 11 semèn nan</span></figcaption></figure>
-</div>
-</div></section>
-
-<section class="band hwk" id="how"><div class="in">
-  <div class="hwhead io"><span class="eyebrow" lang="ht">Kijan nou travay</span>
-    <h2 lang="ht">Konpasyon se yon konpetans. <em>Nou tout ka aprann li, pratike l epi kiltive l.</em></h2>
-    <p class="who-lead" lang="ht">Nou ede edikatè yo pran swen pwòp byennèt yo, pou yo ka pran swen elèv yo.</p></div>
-  <div class="hwgrid"><div class="io ringwrap"><svg class="rings" viewBox="0 0 420 420" aria-hidden="true">
-  <defs><radialGradient id="rgC" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f8d58a"/><stop offset="1" stop-color="#e3a63c"/></radialGradient></defs>
-  <circle class="rp1" cx="210" cy="210" r="62"/><circle class="rp1 d" cx="210" cy="210" r="62"/>
-  <path class="r3 wv" d="M406.0,210.0 L406.8,211.7 L407.6,213.4 L408.3,215.2 L408.8,216.9 L409.1,218.7 L409.2,220.4 L409.1,222.2 L408.8,223.9 L408.2,225.6 L407.5,227.3 L406.6,228.9 L405.6,230.6 L404.6,232.2 L403.6,233.8 L402.6,235.4 L401.7,236.9 L400.9,238.5 L400.3,240.1 L399.9,241.8 L399.6,243.4 L399.6,245.1 L399.7,246.9 L400.0,248.6 L400.3,250.5 L400.8,252.3 L401.2,254.1 L401.6,256.0 L402.0,257.9 L402.2,259.7 L402.2,261.5 L402.1,263.3 L401.8,265.0 L401.2,266.6 L400.4,268.2 L399.5,269.7 L398.4,271.2 L397.1,272.6 L395.8,274.0 L394.4,275.3 L393.1,276.6 L391.8,278.0 L390.6,279.3 L389.5,280.7 L388.6,282.2 L387.8,283.7 L387.3,285.3 L386.9,286.9 L386.7,288.7 L386.6,290.5 L386.6,292.3 L386.6,294.2 L386.6,296.1 L386.6,298.0 L386.5,299.9 L386.2,301.7 L385.8,303.5 L385.3,305.2 L384.5,306.7 L383.5,308.2 L382.4,309.5 L381.0,310.8 L379.6,311.9 L378.0,313.0 L376.4,314.0 L374.8,315.0 L373.2,316.0 L371.6,317.0 L370.2,318.1 L368.9,319.2 L367.7,320.4 L366.7,321.8 L365.9,323.2 L365.2,324.8 L364.6,326.5 L364.1,328.3 L363.7,330.1 L363.3,331.9 L362.9,333.8 L362.4,335.6 L361.9,337.4 L361.2,339.1 L360.4,340.7 L359.4,342.2 L358.2,343.5 L356.9,344.6 L355.5,345.7 L353.9,346.5 L352.2,347.3 L350.4,348.0 L348.6,348.6 L346.8,349.2 L345.0,349.8 L343.3,350.5 L341.7,351.2 L340.2,352.1 L338.8,353.1 L337.6,354.2 L336.5,355.5 L335.5,356.9 L334.5,358.4 L333.7,360.1 L332.9,361.8 L332.1,363.5 L331.3,365.2 L330.4,366.9 L329.4,368.5 L328.4,369.9 L327.2,371.3 L325.8,372.4 L324.4,373.4 L322.8,374.2 L321.1,374.8 L319.4,375.2 L317.5,375.6 L315.6,375.8 L313.7,376.0 L311.8,376.2 L310.0,376.4 L308.2,376.7 L306.5,377.1 L304.9,377.7 L303.3,378.4 L301.9,379.2 L300.5,380.3 L299.3,381.5 L298.0,382.8 L296.9,384.2 L295.7,385.7 L294.5,387.2 L293.3,388.7 L292.1,390.1 L290.8,391.4 L289.4,392.6 L287.9,393.5 L286.3,394.3 L284.7,394.9 L283.0,395.2 L281.2,395.4 L279.3,395.4 L277.4,395.3 L275.5,395.1 L273.7,394.9 L271.8,394.6 L269.9,394.5 L268.1,394.4 L266.4,394.4 L264.7,394.6 L263.1,395.0 L261.5,395.6 L259.9,396.4 L258.4,397.3 L257.0,398.4 L255.5,399.5 L254.0,400.7 L252.6,401.9 L251.0,403.1 L249.5,404.2 L247.9,405.1 L246.3,405.9 L244.6,406.4 L242.9,406.8 L241.2,406.9 L239.4,406.8 L237.6,406.5 L235.8,406.1 L234.0,405.5 L232.2,404.9 L230.4,404.2 L228.6,403.6 L226.9,403.0 L225.2,402.6 L223.4,402.3 L221.8,402.2 L220.1,402.3 L218.4,402.5 L216.7,403.0 L215.1,403.6 L213.4,404.3 L211.7,405.1 L210.0,406.0 L208.3,406.8 L206.6,407.6 L204.8,408.3 L203.1,408.8 L201.3,409.1 L199.6,409.2 L197.8,409.1 L196.1,408.8 L194.4,408.2 L192.7,407.5 L191.1,406.6 L189.4,405.6 L187.8,404.6 L186.2,403.6 L184.6,402.6 L183.1,401.7 L181.5,400.9 L179.9,400.3 L178.2,399.9 L176.6,399.6 L174.9,399.6 L173.1,399.7 L171.4,400.0 L169.5,400.3 L167.7,400.8 L165.9,401.2 L164.0,401.6 L162.1,402.0 L160.3,402.2 L158.5,402.2 L156.7,402.1 L155.0,401.8 L153.4,401.2 L151.8,400.4 L150.3,399.5 L148.8,398.4 L147.4,397.1 L146.0,395.8 L144.7,394.4 L143.4,393.1 L142.0,391.8 L140.7,390.6 L139.3,389.5 L137.8,388.6 L136.3,387.8 L134.7,387.3 L133.1,386.9 L131.3,386.7 L129.5,386.6 L127.7,386.6 L125.8,386.6 L123.9,386.6 L122.0,386.6 L120.1,386.5 L118.3,386.2 L116.5,385.8 L114.8,385.3 L113.3,384.5 L111.8,383.5 L110.5,382.4 L109.2,381.0 L108.1,379.6 L107.0,378.0 L106.0,376.4 L105.0,374.8 L104.0,373.2 L103.0,371.6 L101.9,370.2 L100.8,368.9 L99.6,367.7 L98.2,366.7 L96.8,365.9 L95.2,365.2 L93.5,364.6 L91.7,364.1 L89.9,363.7 L88.1,363.3 L86.2,362.9 L84.4,362.4 L82.6,361.9 L80.9,361.2 L79.3,360.4 L77.8,359.4 L76.5,358.2 L75.4,356.9 L74.3,355.5 L73.5,353.9 L72.7,352.2 L72.0,350.4 L71.4,348.6 L70.8,346.8 L70.2,345.0 L69.5,343.3 L68.8,341.7 L67.9,340.2 L66.9,338.8 L65.8,337.6 L64.5,336.5 L63.1,335.5 L61.6,334.5 L59.9,333.7 L58.2,332.9 L56.5,332.1 L54.8,331.3 L53.1,330.4 L51.5,329.4 L50.1,328.4 L48.7,327.2 L47.6,325.8 L46.6,324.4 L45.8,322.8 L45.2,321.1 L44.8,319.4 L44.4,317.5 L44.2,315.6 L44.0,313.7 L43.8,311.8 L43.6,310.0 L43.3,308.2 L42.9,306.5 L42.3,304.9 L41.6,303.3 L40.8,301.9 L39.7,300.5 L38.5,299.3 L37.2,298.0 L35.8,296.9 L34.3,295.7 L32.8,294.5 L31.3,293.3 L29.9,292.1 L28.6,290.8 L27.4,289.4 L26.5,287.9 L25.7,286.3 L25.1,284.7 L24.8,283.0 L24.6,281.2 L24.6,279.3 L24.7,277.4 L24.9,275.5 L25.1,273.7 L25.4,271.8 L25.5,269.9 L25.6,268.1 L25.6,266.4 L25.4,264.7 L25.0,263.1 L24.4,261.5 L23.6,259.9 L22.7,258.4 L21.6,257.0 L20.5,255.5 L19.3,254.0 L18.1,252.6 L16.9,251.0 L15.8,249.5 L14.9,247.9 L14.1,246.3 L13.6,244.6 L13.2,242.9 L13.1,241.2 L13.2,239.4 L13.5,237.6 L13.9,235.8 L14.5,234.0 L15.1,232.2 L15.8,230.4 L16.4,228.6 L17.0,226.9 L17.4,225.2 L17.7,223.4 L17.8,221.8 L17.7,220.1 L17.5,218.4 L17.0,216.7 L16.4,215.1 L15.7,213.4 L14.9,211.7 L14.0,210.0 L13.2,208.3 L12.4,206.6 L11.7,204.8 L11.2,203.1 L10.9,201.3 L10.8,199.6 L10.9,197.8 L11.2,196.1 L11.8,194.4 L12.5,192.7 L13.4,191.1 L14.4,189.4 L15.4,187.8 L16.4,186.2 L17.4,184.6 L18.3,183.1 L19.1,181.5 L19.7,179.9 L20.1,178.2 L20.4,176.6 L20.4,174.9 L20.3,173.1 L20.0,171.4 L19.7,169.5 L19.2,167.7 L18.8,165.9 L18.4,164.0 L18.0,162.1 L17.8,160.3 L17.8,158.5 L17.9,156.7 L18.2,155.0 L18.8,153.4 L19.6,151.8 L20.5,150.3 L21.6,148.8 L22.9,147.4 L24.2,146.0 L25.6,144.7 L26.9,143.4 L28.2,142.0 L29.4,140.7 L30.5,139.3 L31.4,137.8 L32.2,136.3 L32.7,134.7 L33.1,133.1 L33.3,131.3 L33.4,129.5 L33.4,127.7 L33.4,125.8 L33.4,123.9 L33.4,122.0 L33.5,120.1 L33.8,118.3 L34.2,116.5 L34.7,114.8 L35.5,113.3 L36.5,111.8 L37.6,110.5 L39.0,109.2 L40.4,108.1 L42.0,107.0 L43.6,106.0 L45.2,105.0 L46.8,104.0 L48.4,103.0 L49.8,101.9 L51.1,100.8 L52.3,99.6 L53.3,98.2 L54.1,96.8 L54.8,95.2 L55.4,93.5 L55.9,91.7 L56.3,89.9 L56.7,88.1 L57.1,86.2 L57.6,84.4 L58.1,82.6 L58.8,80.9 L59.6,79.3 L60.6,77.8 L61.8,76.5 L63.1,75.4 L64.5,74.3 L66.1,73.5 L67.8,72.7 L69.6,72.0 L71.4,71.4 L73.2,70.8 L75.0,70.2 L76.7,69.5 L78.3,68.8 L79.8,67.9 L81.2,66.9 L82.4,65.8 L83.5,64.5 L84.5,63.1 L85.5,61.6 L86.3,59.9 L87.1,58.2 L87.9,56.5 L88.7,54.8 L89.6,53.1 L90.6,51.5 L91.6,50.1 L92.8,48.7 L94.2,47.6 L95.6,46.6 L97.2,45.8 L98.9,45.2 L100.6,44.8 L102.5,44.4 L104.4,44.2 L106.3,44.0 L108.2,43.8 L110.0,43.6 L111.8,43.3 L113.5,42.9 L115.1,42.3 L116.7,41.6 L118.1,40.8 L119.5,39.7 L120.7,38.5 L122.0,37.2 L123.1,35.8 L124.3,34.3 L125.5,32.8 L126.7,31.3 L127.9,29.9 L129.2,28.6 L130.6,27.4 L132.1,26.5 L133.7,25.7 L135.3,25.1 L137.0,24.8 L138.8,24.6 L140.7,24.6 L142.6,24.7 L144.5,24.9 L146.3,25.1 L148.2,25.4 L150.1,25.5 L151.9,25.6 L153.6,25.6 L155.3,25.4 L156.9,25.0 L158.5,24.4 L160.1,23.6 L161.6,22.7 L163.0,21.6 L164.5,20.5 L166.0,19.3 L167.4,18.1 L169.0,16.9 L170.5,15.8 L172.1,14.9 L173.7,14.1 L175.4,13.6 L177.1,13.2 L178.8,13.1 L180.6,13.2 L182.4,13.5 L184.2,13.9 L186.0,14.5 L187.8,15.1 L189.6,15.8 L191.4,16.4 L193.1,17.0 L194.8,17.4 L196.6,17.7 L198.2,17.8 L199.9,17.7 L201.6,17.5 L203.3,17.0 L204.9,16.4 L206.6,15.7 L208.3,14.9 L210.0,14.0 L211.7,13.2 L213.4,12.4 L215.2,11.7 L216.9,11.2 L218.7,10.9 L220.4,10.8 L222.2,10.9 L223.9,11.2 L225.6,11.8 L227.3,12.5 L228.9,13.4 L230.6,14.4 L232.2,15.4 L233.8,16.4 L235.4,17.4 L236.9,18.3 L238.5,19.1 L240.1,19.7 L241.8,20.1 L243.4,20.4 L245.1,20.4 L246.9,20.3 L248.6,20.0 L250.5,19.7 L252.3,19.2 L254.1,18.8 L256.0,18.4 L257.9,18.0 L259.7,17.8 L261.5,17.8 L263.3,17.9 L265.0,18.2 L266.6,18.8 L268.2,19.6 L269.7,20.5 L271.2,21.6 L272.6,22.9 L274.0,24.2 L275.3,25.6 L276.6,26.9 L278.0,28.2 L279.3,29.4 L280.7,30.5 L282.2,31.4 L283.7,32.2 L285.3,32.7 L286.9,33.1 L288.7,33.3 L290.5,33.4 L292.3,33.4 L294.2,33.4 L296.1,33.4 L298.0,33.4 L299.9,33.5 L301.7,33.8 L303.5,34.2 L305.2,34.7 L306.7,35.5 L308.2,36.5 L309.5,37.6 L310.8,39.0 L311.9,40.4 L313.0,42.0 L314.0,43.6 L315.0,45.2 L316.0,46.8 L317.0,48.4 L318.1,49.8 L319.2,51.1 L320.4,52.3 L321.8,53.3 L323.2,54.1 L324.8,54.8 L326.5,55.4 L328.3,55.9 L330.1,56.3 L331.9,56.7 L333.8,57.1 L335.6,57.6 L337.4,58.1 L339.1,58.8 L340.7,59.6 L342.2,60.6 L343.5,61.8 L344.6,63.1 L345.7,64.5 L346.5,66.1 L347.3,67.8 L348.0,69.6 L348.6,71.4 L349.2,73.2 L349.8,75.0 L350.5,76.7 L351.2,78.3 L352.1,79.8 L353.1,81.2 L354.2,82.4 L355.5,83.5 L356.9,84.5 L358.4,85.5 L360.1,86.3 L361.8,87.1 L363.5,87.9 L365.2,88.7 L366.9,89.6 L368.5,90.6 L369.9,91.6 L371.3,92.8 L372.4,94.2 L373.4,95.6 L374.2,97.2 L374.8,98.9 L375.2,100.6 L375.6,102.5 L375.8,104.4 L376.0,106.3 L376.2,108.2 L376.4,110.0 L376.7,111.8 L377.1,113.5 L377.7,115.1 L378.4,116.7 L379.2,118.1 L380.3,119.5 L381.5,120.7 L382.8,122.0 L384.2,123.1 L385.7,124.3 L387.2,125.5 L388.7,126.7 L390.1,127.9 L391.4,129.2 L392.6,130.6 L393.5,132.1 L394.3,133.7 L394.9,135.3 L395.2,137.0 L395.4,138.8 L395.4,140.7 L395.3,142.6 L395.1,144.5 L394.9,146.3 L394.6,148.2 L394.5,150.1 L394.4,151.9 L394.4,153.6 L394.6,155.3 L395.0,156.9 L395.6,158.5 L396.4,160.1 L397.3,161.6 L398.4,163.0 L399.5,164.5 L400.7,166.0 L401.9,167.4 L403.1,169.0 L404.2,170.5 L405.1,172.1 L405.9,173.7 L406.4,175.4 L406.8,177.1 L406.9,178.8 L406.8,180.6 L406.5,182.4 L406.1,184.2 L405.5,186.0 L404.9,187.8 L404.2,189.6 L403.6,191.4 L403.0,193.1 L402.6,194.8 L402.3,196.6 L402.2,198.2 L402.3,199.9 L402.5,201.6 L403.0,203.3 L403.6,204.9 L404.3,206.6 L405.1,208.3 L406.0,210.0Z"/>
-  <circle class="r2" cx="210" cy="210" r="132"/>
-  <circle class="r1" cx="210" cy="210" r="62"/>
-  <text x="210" y="42" class="lb" lang="ht">Avni Ayiti</text>
-  <text x="210" y="112" class="lb" lang="ht">Timoun</text>
-  <text x="210" y="216" class="lc" lang="ht">Edikatè</text>
-</svg><p class="ringcap"><span lang="ht">Yon ti vag <em>tounen yon lanm.</em></span></p></div><ol class="hwlist"><li class="io hw01"><span class="dot"></span><div><small><span lang="ht">Etap 1</span></small><h3 lang="ht">Aprantisaj Sosyal, Emosyonèl ak Etik 101</h3><p lang="ht">Edikatè yo kòmanse ak SEE 101, kou gratis an liy Inivèsite Emory, ke yo fè nan pwòp ritm yo. Nan 7 modil, yo eksplore konsyans, konpasyon ak angajman, epi yo resevwa yon sètifika pou anseye SEE Learning nan salklas yo.</p></div></li><li class="io hw02"><span class="dot"></span><div><small><span lang="ht">Etap 2</span></small><h3 lang="ht">Haiti Compassion Training</h3><p lang="ht">Apre sa, yo antre nan Haiti Compassion Training (HCT), yon fòmasyon an dirèk ki dire 11 semèn, pou aprann ansanm an kominote. Avèk CBCT® ak SEE Learning®, edikatè yo eksplore konpasyon an pwofondè epi bati yon pratik pèsonèl pou pwòp byennèt yo.</p></div></li><li class="io hw03"><span class="dot"></span><div><small><span lang="ht">Etap 3</span></small><h3 lang="ht">Kominote pratik ak sipò</h3><p lang="ht">Apre fòmasyon an, edikatè yo rete konekte nan yon kominote pratik. Yo rankontre chak mwa pou pataje eksperyans, sipòte youn lòt, epi kontinye grandi. Yo jwenn sipò tou pou mete SEE Learning an pratik nan salklas yo.</p></div></li></ol></div>
-  <div class="hwcta"><a class="gbtn" href="https://docs.google.com/forms/d/e/1FAIpQLScVWn4bd65kVWxLiatswnP8Rd32_dssrgqUogJEdNXrhvaWkA/viewform" target="_blank" rel="noopener"><span lang="ht">Antre nan pwochen kowòt la</span></a><a class="gbtn hwo" href="https://seelearning.emory.edu" target="_blank" rel="noopener"><span lang="ht">Dekouvri SEE Learning</span></a><p class="cohn"><span lang="ht">Pou edikatè ayisyen · An kreyòl ayisyen · Gratis</span></p></div>
+  <div class="brcta io"><a class="gbtn" href="/ht/approach/"><span lang="ht">Dekouvri apwòch nou</span></a></div>
 </div></section>
 
 <section class="band recb"><div class="in">
@@ -902,6 +855,8 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
 
 
 
+
+
 <section class="dline"><div class="in">
   <p lang="ht">Chak edikatè nou sipòte touche yon salklas antye timoun. <em>Ede rèv la grandi.</em></p>
   
@@ -919,8 +874,8 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   <div class="ftin">
     <div class="ftl">
       <div class="ftcols">
-        <div><a href="/ht/about/"><span lang="ht">Kiyès nou ye</span></a><a href="/ht/stories/"><span lang="ht">Istwa</span></a><a href="/ht/news/"><span lang="ht">Nouvèl</span></a><a href="/ht/donate/"><span lang="ht">Fè yon don</span></a></div>
-        <div><a href="#how">SEE Learning®</a></div>
+        <div><a href="/ht/about/"><span lang="ht">Kiyès nou ye</span></a><a href="/ht/approach/"><span lang="ht">Apwòch nou</span></a><a href="/ht/stories/"><span lang="ht">Istwa</span></a><a href="/ht/news/"><span lang="ht">Nouvèl</span></a><a href="/ht/donate/"><span lang="ht">Fè yon don</span></a></div>
+        <div><a href="/ht/approach/#how">SEE Learning®</a></div>
         <div><a href="/ht/"><span lang="ht">Akèy</span></a></div>
       </div>
       <div class="ftsoc">
@@ -937,7 +892,8 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   </div>
 </footer>
 
-<script>{
+<script>if(location.hash==='#how')location.replace('/ht/approach/#how');
+{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // nav
 const nav=document.getElementById('nav');

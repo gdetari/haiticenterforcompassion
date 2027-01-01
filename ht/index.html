@@ -221,7 +221,7 @@ main[data-view=who] .phead .two{grid-template-columns:minmax(0,.8fr) minmax(0,1.
 .tm figcaption{margin-top:14px}
 .tm b{display:block;font:400 22px/1.2 var(--serif);color:var(--head)}
 .tm figcaption span{font-size:14px;color:var(--muted)}
-body:has(main[data-view=who]:not([hidden])) nav{background:rgba(13,18,38,.94);backdrop-filter:blur(10px)}
+body:has(main:is([data-view=who],[data-view=approach]):not([hidden])) nav{background:rgba(13,18,38,.94);backdrop-filter:blur(10px)}
 .phead.wlight{background:linear-gradient(180deg,#f5efe4,#ece3d3)}
 .phead.wlight h1{color:var(--head)}
 .phead.wlight .lead{color:var(--ink,#3a3a4a)}
@@ -756,22 +756,30 @@ main[data-view=who] .phead .two,.wpv{grid-template-columns:1fr!important}
 .hvis{margin-top:clamp(22px,2.4vw,32px);padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(138,90,10,.3)}
 .hvis p{margin:0;font:400 clamp(21px,1.9vw,26px)/1.3 var(--serif);color:var(--head)}
 .hvis p{text-wrap:balance}
-main[data-view=who] .band.wphoto{padding-inline:max(5vw,16px)}
-main[data-view=who] .wphoto .in,main[data-view=who] .wphoto .wpv{margin-inline:auto}
-@media(min-width:801px){main[data-view=who] .pbhead .rill{order:0}}
+main:is([data-view=who],[data-view=approach]) .band.wphoto{padding-inline:max(5vw,16px)}
+main:is([data-view=who],[data-view=approach]) .wphoto .in,main:is([data-view=who],[data-view=approach]) .wphoto .wpv{margin-inline:auto}
+@media(min-width:801px){main:is([data-view=who],[data-view=approach]) .pbhead .rill{order:0}}
 .hvis p em{color:var(--goldink)}
-main[data-view=who] .band{padding-block:clamp(44px,5vw,72px)}
+main:is([data-view=who],[data-view=approach]) .band{padding-block:clamp(44px,5vw,72px)}
 main[data-view=who] .phead{padding-top:clamp(108px,10vw,132px)}
-main[data-view=who] .band.wbel{padding-block:clamp(32px,3.5vw,48px) 0}
-main[data-view=who] .pbr{padding:clamp(18px,1.9vw,24px) 0}
-main[data-view=who] .hwcta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-main[data-view=who] .hwcta .cohn{flex-basis:100%;text-align:center;margin:4px 0 0}
-main[data-view=who] .gbtn.hwo{background:none;border:1.5px solid rgba(246,199,102,.6);color:#fbf6ec;box-shadow:none}
+main:is([data-view=who],[data-view=approach]) .band.wbel{padding-block:clamp(32px,3.5vw,48px) 0}
+main:is([data-view=who],[data-view=approach]) .pbr{padding:clamp(18px,1.9vw,24px) 0}
+main:is([data-view=who],[data-view=approach]) .hwcta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+main:is([data-view=who],[data-view=approach]) .hwcta .cohn{flex-basis:100%;text-align:center;margin:4px 0 0}
+main:is([data-view=who],[data-view=approach]) .gbtn.hwo{background:none;border:1.5px solid rgba(246,199,102,.6);color:#fbf6ec;box-shadow:none}
 .sohd{text-align:center;margin-top:64px}
 .sohd h2{margin:6px 0 0;color:#fbf6ec;text-wrap:balance}
 .sohd h2 em{color:var(--gold2)}
 .nums.mnums{margin-top:clamp(28px,3vw,40px)}
-main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
+main:is([data-view=who],[data-view=approach]) .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
+main[data-view=approach] .aphd{padding-top:clamp(116px,10vw,148px)}
+.aphd h1{margin:0 0 18px;font:300 clamp(38px,4.6vw,62px)/1.08 var(--serif);color:var(--head);text-wrap:balance}
+.aphd h1 em{font-style:italic;color:#8a5a0a}
+.brdg{text-align:center}
+.brdg .pbq{margin:0 auto}
+.brcta{margin-top:clamp(22px,2.4vw,32px)}
+.hvcta{text-align:center;margin-top:clamp(24px,3vw,38px)}
+@media(min-width:601px) and (max-width:660px){nav .in{gap:5px;padding-inline:12px}.links a{padding:10px 4px;font-size:13px}nav .gbtn{padding:8px 11px;font-size:13.5px}}
 </style>
 </head>
 <body data-l="ht">
@@ -781,6 +789,7 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   <div class="links">
     <a href="/ht/" data-v="home" class="cur" aria-current="page"><span lang="ht">Akèy</span></a>
     <a href="/ht/about/" data-v="who"><span lang="ht">Kiyès nou ye</span></a>
+    <a href="/ht/approach/" data-v="approach"><span lang="ht">Apwòch nou</span></a>
     <a href="/ht/stories/" data-v="stories"><span lang="ht">Istwa</span></a>
     <a href="/ht/news/" data-v="news"><span lang="ht">Nouvèl</span></a>
     
@@ -825,7 +834,7 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
     <div class="show rise" style="animation-delay:.2s">
       <div class="frames" id="frames">
         <figure class="on"><img src="/group2.webp" alt="Haitian educators holding their CBCT certificates" width="1280" height="843" fetchpriority="high"><figcaption><span lang="ht">Premye gradye HCT nou yo</span></figcaption></figure>
-        <figure><img src="/garden.webp" alt="Two women smiling together in a tropical garden" width="1125" height="622" loading="lazy"><figcaption><span lang="ht">Aprann ansanm</span></figcaption></figure>
+        <figure><img src="/graduate.webp" alt="A smiling Haitian educator holding a Cognitively-Based Compassion Training certificate" width="1200" height="790" loading="lazy"><figcaption><span lang="ht">Diplome nan fòmasyon konpasyon</span></figcaption></figure>
         <figure><img src="/hero.webp" alt="A smiling educator draws during a training activity" width="894" height="1100" loading="lazy"><figcaption><span lang="ht">Kreye espas kote tout moun santi yo byen</span></figcaption></figure>
       </div>
     </div>
@@ -847,6 +856,7 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
     <h2 lang="ht">Poukisa <em>nou egziste</em></h2>
   </div>
     <div class="hvv io"><video id="hv5" src="/see5.mp4" poster="/see5d.webp" controls playsinline preload="metadata"></video></div>
+  <div class="hvcta io"><a class="gbtn" href="/ht/approach/"><span lang="ht">Dekouvri apwòch nou</span></a></div>
 </div></section>
 
 <section class="band dark" id="map"><div class="in">
@@ -880,6 +890,8 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
 
 
 
+
+
 <section class="dline"><div class="in">
   <p lang="ht">Chak edikatè nou sipòte touche yon salklas antye timoun. <em>Ede rèv la grandi.</em></p>
   
@@ -897,8 +909,8 @@ main[data-view=who] .pbr h3{font-size:clamp(28px,2.5vw,34px);line-height:1.15}
   <div class="ftin">
     <div class="ftl">
       <div class="ftcols">
-        <div><a href="/ht/about/"><span lang="ht">Kiyès nou ye</span></a><a href="/ht/stories/"><span lang="ht">Istwa</span></a><a href="/ht/news/"><span lang="ht">Nouvèl</span></a><a href="/ht/donate/"><span lang="ht">Fè yon don</span></a></div>
-        <div><a href="/ht/about/#how">SEE Learning®</a></div>
+        <div><a href="/ht/about/"><span lang="ht">Kiyès nou ye</span></a><a href="/ht/approach/"><span lang="ht">Apwòch nou</span></a><a href="/ht/stories/"><span lang="ht">Istwa</span></a><a href="/ht/news/"><span lang="ht">Nouvèl</span></a><a href="/ht/donate/"><span lang="ht">Fè yon don</span></a></div>
+        <div><a href="/ht/approach/#how">SEE Learning®</a></div>
         <div><a href="/ht/"><span lang="ht">Akèy</span></a></div>
       </div>
       <div class="ftsoc">
