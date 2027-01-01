@@ -408,14 +408,9 @@ footer small{font-size:13.5px}
 .givenote{max-width:440px;margin:16px 0 0}
 .gvb{margin:28px 0 0}
 .gvd{list-style:none;padding:0;margin:28px 0 0}
-.gvd li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid rgba(246,199,102,.35);padding:16px 0}
+.gvd li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-top:1px solid rgba(246,199,102,.35);padding:16px 0}
 .gvd h3{margin:0}
-.gvd p{flex:none;margin:0;color:var(--soft);font-size:var(--small)}
-@media(max-width:480px){
-  .gvd h3{font-size:19px}
-  .gvd p{font-size:14.5px}
-  .gvd li{gap:10px}
-}
+.gvd p{margin:0;color:var(--gold2);font-size:var(--small)}
 .gvh{min-height:min(760px,92vh);display:flex;align-items:center}
 .gvh>.in{width:100%}
 .gvht{max-width:560px}
