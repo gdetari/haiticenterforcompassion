@@ -19,17 +19,18 @@ const SITES=[
  {d:'Centre',t:'Lascahobas',lat:18.83,lon:-71.94,n:1},
  {d:'Centre',t:'Cerca-Carvajal',lat:19.25,lon:-71.97,n:1},
  {d:'Centre',n:14}]; // no town given: shown at the middle of the department
+const KR={'Nord-Ouest':'Nòdwès','Nord':'Nò','Nord-Est':'Nòdès',"L'Artibonite":'Latibonit','Centre':'Sant','Ouest':'Lwès',"Grand'Anse":'Grandans','Nippes':'Nip','Sud':'Sid','Sud-Est':'Sidès'},lb=n=>document.documentElement.lang==='ht'?KR[n]||n:n;
 const ORDER=['Nord-Ouest','Nord','Nord-Est',"L'Artibonite",'Centre','Ouest',"Grand'Anse",'Nippes','Sud','Sud-Est'];
 const map=document.getElementById('hmap'),tip=document.getElementById('mtip'),list=document.getElementById('dlist');
 const on=n=>SITES.some(s=>s.d===n),xy=s=>{
   if(s.lat)return[(s.lon+74.5)*344.827,(20.15-s.lat)*364.697];
   const d=DEPS.find(d=>d.n===s.d);return[d.cx,d.cy+4]};
 map.setAttribute('viewBox','0 0 1000 802');
-map.innerHTML=DEPS.map(d=>`<path class="dep${on(d.n)?'':' off'}"${on(d.n)?' style="--a:.50"':''} tabindex="0" data-n="${d.n}" d="${d.d}"><title>${d.n}</title></path>`).join('')
- +DEPS.map(d=>`<text x="${d.cx}" y="${d.cy-22}">${d.n}</text>`).join('')
+map.innerHTML=DEPS.map(d=>`<path class="dep${on(d.n)?'':' off'}"${on(d.n)?' style="--a:.50"':''} tabindex="0" data-n="${d.n}" d="${d.d}"><title>${lb(d.n)}</title></path>`).join('')
+ +DEPS.map(d=>`<text x="${d.cx}" y="${d.cy-22}">${lb(d.n)}</text>`).join('')
  +SITES.map(s=>{const[x,y]=xy(s),at=`cx="${x}" cy="${y}" r="${(5+Math.sqrt(s.n)*3.2).toFixed(1)}"`,late=(x*7+y)%15/10;
   return[0,2.5,5].map(t=>`<circle class="ring" style="animation-delay:${(t+late).toFixed(2)}s;--sc:${(2+Math.sqrt(s.n)*.4).toFixed(1)}" ${at}/>`).join('')+`<circle class="pin" ${at}/>`}).join('');
-list.innerHTML=ORDER.map(n=>`<li data-n="${n}"${on(n)?' class="on"':''}><i></i>${n}</li>`).join('');
+list.innerHTML=ORDER.map(n=>`<li data-n="${n}"${on(n)?' class="on"':''}><i></i>${lb(n)}</li>`).join('');
 
 let picked=null;
 const all=document.querySelectorAll('#hmap .dep,#dlist li');
@@ -39,7 +40,7 @@ for(const e of all){
   e.addEventListener('click',pick);
   if(e.matches('li')){e.addEventListener('mouseenter',()=>mark(n));e.addEventListener('mouseleave',()=>mark(picked));continue}
   e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick()}});
-  e.addEventListener('pointermove',p=>{const b=map.parentElement.getBoundingClientRect();tip.hidden=false;tip.textContent=n;tip.style.left=p.clientX-b.left+'px';tip.style.top=p.clientY-b.top+'px'});
+  e.addEventListener('pointermove',p=>{const b=map.parentElement.getBoundingClientRect();tip.hidden=false;tip.textContent=lb(n);tip.style.left=p.clientX-b.left+'px';tip.style.top=p.clientY-b.top+'px'});
   e.addEventListener('pointerleave',()=>tip.hidden=true);
 }
 }
